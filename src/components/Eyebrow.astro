@@ -1,0 +1,11 @@
+---
+import Isotype from './Isotype.astro';
+interface Props { idx?: string; label: string; class?: string }
+const { idx, label, class: cls = '' } = Astro.props;
+---
+<p class={`eyebrow ${cls}`}>
+  <Isotype />
+  {idx && <span class="idx">{idx}</span>}
+  {idx && <span class="sep" aria-hidden="true"></span>}
+  <span>{label}</span>
+</p>

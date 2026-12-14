@@ -1,0 +1,11 @@
+---
+import { ISO_PATH } from '../data/logo';
+interface Props { class?: string; stroke?: boolean; strokeWidth?: number; title?: string }
+const { class: cls = '', stroke = false, strokeWidth = 1, title } = Astro.props;
+---
+<svg class={cls} viewBox="-0.5 -0.5 42.1 22.6" xmlns="http://www.w3.org/2000/svg" aria-hidden={title ? undefined : 'true'} role={title ? 'img' : undefined}>
+  {title && <title>{title}</title>}
+  {stroke
+    ? <path d={ISO_PATH} fill="none" stroke="currentColor" stroke-width={strokeWidth} stroke-linejoin="miter" vector-effect="non-scaling-stroke" />
+    : <path d={ISO_PATH} fill="currentColor" />}
+</svg>

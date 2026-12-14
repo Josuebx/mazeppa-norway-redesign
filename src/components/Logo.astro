@@ -1,0 +1,9 @@
+---
+import { ISO_PATH, WORD_PATHS } from '../data/logo';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 156 22" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mazeppa">
+  <path class="logo-iso" d={ISO_PATH} fill="currentColor" />
+  {WORD_PATHS.map((d) => <path d={d} fill="currentColor" />)}
+</svg>

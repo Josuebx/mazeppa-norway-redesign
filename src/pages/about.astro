@@ -1,0 +1,268 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Arrow from '../components/Arrow.astro';
+import Isotype from '../components/Isotype.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { OFFICES } from '../data/nav';
+
+const stats = [
+  { n: '28+', l: 'years of experience' },
+  { n: '27', l: 'employees' },
+  { n: '10', l: 'countries with active clients' },
+  { n: '30', l: 'clients' },
+];
+const method = [
+  { t: 'Understand operations', q: 'Where are you going?', img: 'how-1',
+    p: ['First, we send in our industry experts to understand your business. Leveraging our experience with other companies in the industry, we ask detailed questions to learn about your value chain, production, operations, and organizational structure.',
+        'We then delve into your operations to identify pain points and explore ways to enhance your competitiveness and efficiency. By analyzing lead times, delivery times, and data quality, we aim to optimize every process, using technology to your advantage.'] },
+  { t: 'Design the right solution', q: 'How will you get there?', img: 'how-2',
+    p: ['Next, we design the solution — together with you, not for you. Based on the analysis, we build a joint project plan covering scope, budget, and timeline, and agree on who owns what on both sides so the project has real backing in your organization from day one.'] },
+  { t: 'Implement and improve', q: 'We’re going live.', img: 'how-3',
+    p: ['Once the final testing is done, we go live. Mazeppa supports your organization during this phase until we both feel confident with the new setup. This support is already included in the original project scope and plan.',
+        'If any changes are needed along the way, they will be managed, with many earmarked for future improvements to avoid disrupting the original scope. A few months after go-live, we sit down together and decide which of those improvements are worth turning into the next project.'] },
+  { t: 'Mazeppa Customer Care', q: 'Further development', img: 'how-4',
+    p: ['ERP is never really “done” — your business keeps changing, and your system should keep up. Through Mazeppa Customer Care, you get dedicated resources who know your setup, regular health checks of your solution, and a clear path for turning new needs into small, manageable projects instead of one big overhaul every few years.'] },
+];
+const people = [
+  { n: 'Aage Ramstad', r: 'CEO', img: 'team-aage' },
+  { n: 'Ingrid Juul', r: 'Senior System Engineer', img: 'team-ingridj' },
+  { n: 'Tanveer Ahmed', r: 'Senior Business Consultant', img: 'team-tanveer' },
+  { n: 'Christian Gierahn', r: 'Senior Project Manager & Country Manager Danmark', img: 'team-christian' },
+];
+---
+<Base
+  title="About Mazeppa — Industry specialists since 1998"
+  description="Mazeppa was founded in Oslo in 1998 to bring strong industry expertise together. Meet our method, our people and our offices."
+>
+  <section class="page-hero ah">
+    <div class="container ah-grid">
+      <div class="ah-copy">
+        <nav class="crumbs small" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">About</span></nav>
+        <Eyebrow label="About us" />
+        <h1 class="display">Manufacturing is our business.</h1>
+        <p class="lead muted">Industry specialists since 1998 — digitizing and optimizing industrial companies with the right business systems and processes.</p>
+        <ul class="ah-jump small" aria-label="On this page">
+          <li><a class="tlink" href="#story">Our story <Arrow dir="down" class="arrow" /></a></li>
+          <li><a class="tlink" href="#method">The How / Our Method <Arrow dir="down" class="arrow" /></a></li>
+          <li><a class="tlink" href="#offices">Markets and Locations <Arrow dir="down" class="arrow" /></a></li>
+        </ul>
+      </div>
+      <figure class="frame ah-media">
+        <img src="/img/about-hero.jpg" alt="Steel lattice structure against a pale sky, in black and white" width="1600" height="2400" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="section story" id="story">
+    <div class="container st-grid">
+      <div class="st-side">
+        <Eyebrow idx="01" label="Our story" />
+        <h2 class="h2" data-reveal>Industry specialists since 1998.</h2>
+      </div>
+      <div class="st-main">
+        <p class="lead" data-reveal>Mazeppa was founded in Oslo in 1998 with a simple idea: to bring strong industry expertise together in one environment.</p>
+        <p class="muted" data-reveal>We saw an increasing need for manufacturers to digitalize their businesses and support their growth through better business processes and modern business systems. With our own experience from industry, we also understood how demanding and complex an ERP implementation can be.</p>
+        <figure class="frame st-media" data-reveal><img src="/img/about-1.jpg" alt="Mazeppa consultants in a meeting around a table" width="1600" height="1069" loading="lazy" /></figure>
+        <p class="muted" data-reveal>That is why we built a team combining people with operational industry experience, experienced system architects and business consultants who understand both the technology and how our customers operate. Together, we help manufacturers simplify, connect and optimize their business processes.</p>
+        <div class="st-block" data-reveal>
+          <h3 class="h3">Industry knowledge matters</h3>
+          <p class="muted">Our focus is on discrete manufacturing and project-oriented businesses, where products, projects, supply chains and service operations often come together in complex ways.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="bg-pine on-dark stats-band">
+    <Isotype class="sb-mark" stroke />
+    <div class="container">
+      <p class="sb-label small">Built on experience. Driven by people.</p>
+      <dl class="sb-grid">
+        {stats.map((s, i) => (
+          <div data-reveal style={`--d:${i * 0.08}s`}><dt class="sb-n">{s.n}</dt><dd class="muted-inv">{s.l}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- ERX -->
+  <section class="section erx">
+    <div class="container">
+      <div class="erx-head">
+        <Eyebrow idx="02" label="What’s next" />
+        <h2 class="h2" data-reveal>From ERP to <span class="erx-word">ERX</span>.</h2>
+      </div>
+      <figure class="frame erx-media" data-reveal><img src="/img/about-erx.jpg" alt="A small boat on a calm, misty sea" width="2200" height="1238" loading="lazy" /></figure>
+      <div class="erx-cols">
+        <p class="lead" data-reveal>We are in the middle of another major transformation — moving from traditional ERP towards what we call ERX.</p>
+        <div class="erx-text" data-reveal style="--d:.08s">
+          <p class="muted">The foundation is still our industry-focused business systems from Infor and RamBase. But these solutions are increasingly being combined with AI components, both within the systems themselves and in the way we implement and support them.</p>
+          <p class="muted">This creates new opportunities to automate processes, reduce manual work and make business systems more intelligent and increasingly autonomous.</p>
+          <p class="medium">The technology is changing. Our focus remains the same: understanding the business and making it work better.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHOD -->
+  <section class="section bg-mist method" id="method">
+    <div class="container">
+      <div class="m-head">
+        <Eyebrow idx="03" label="The How / Our Method" />
+        <h2 class="h2" data-reveal>Our method for implementing an ERP system.</h2>
+        <p class="lead muted" data-reveal style="--d:.08s">Four steps built on 25+ years of manufacturing and distribution projects, from first analysis to life after go-live.</p>
+      </div>
+      <ol class="m-list">
+        {method.map((m, i) => (
+          <li class:list={['m-step', { 'm-step--rev': i % 2 === 1 }]}>
+            <figure class="frame m-media" data-reveal><img src={`/img/${m.img}.jpg`} alt="" width="1400" height="933" loading="lazy" /></figure>
+            <div class="m-body" data-reveal style="--d:.08s">
+              <div class="m-top"><span class="m-n">{i + 1}</span><span class="small m-t">{m.t}</span></div>
+              <h3 class="h2 m-q">{m.q}</h3>
+              {m.p.map((p) => <p class="muted">{p}</p>)}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- PEOPLE -->
+  <section class="section people">
+    <div class="container">
+      <div class="p-head">
+        <div>
+          <Eyebrow idx="04" label="Our people" />
+          <h2 class="h2" data-reveal>Industry specialists and experienced business consultants.</h2>
+        </div>
+        <p class="muted p-note" data-reveal>27 people across the Nordics and Eastern Europe — here are a few of them.</p>
+      </div>
+      <ul class="p-grid">
+        {people.map((p, i) => (
+          <li class="person" data-reveal style={`--d:${i * 0.08}s`}>
+            <figure class="frame p-media"><img src={`/img/${p.img}.jpg`} alt={p.n} width="600" height="750" loading="lazy" /></figure>
+            <p class="medium">{p.n}</p>
+            <p class="small muted">{p.r}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- OFFICES -->
+  <section class="section bg-dark on-dark offices" id="offices">
+    <div class="container">
+      <div class="o-head">
+        <Eyebrow idx="05" label="Markets and Locations" />
+        <h2 class="h2" data-reveal>Mazeppa spans across the Nordics and Eastern Europe.</h2>
+      </div>
+      <ul class="o-grid">
+        {OFFICES.map((o, i) => (
+          <li class="o-item" data-reveal style={`--d:${i * 0.06}s`}>
+            <span class="o-idx small">{String(i + 1).padStart(2, '0')}</span>
+            <p class="h3">{o.city}</p>
+            <p class="small o-country">{o.country}{o.hq && ' · Headquarters'}</p>
+            <address class="small muted-inv">{o.lines.map((l) => <span>{l}</span>)}</address>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <CtaBand
+        title="Let’s talk about your business."
+        text="Do you have a problem you would like to discuss, or a question for us? We usually reply within 1–2 working days."
+        primary={{ label: 'Get in touch', href: '/#contact' }}
+        secondary={{ label: 'Explore our solutions', href: '/solutions' }}
+      />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .crumbs { display: flex; gap: 10px; color: var(--dark-800); margin-bottom: 8px; }
+  .crumbs a:hover { color: var(--dark); text-decoration: underline; text-underline-offset: 3px; }
+  .ah-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: end; }
+  .ah-copy { grid-column: 1 / 7; display: grid; gap: 24px; justify-items: start; padding-bottom: 8px; }
+  .ah-copy .display { max-width: 11ch; }
+  .ah-copy .lead { max-width: 38ch; }
+  .ah-jump { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 16px; padding-top: 24px; border-top: 1px solid var(--line); width: 100%; }
+  .ah-jump .tlink { font-size: .875rem; }
+  .ah-jump .tlink:hover :global(.arrow) { transform: translateY(3px); }
+  .ah-media { grid-column: 8 / 13; aspect-ratio: 4 / 5; }
+
+  .st-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; }
+  .st-side { grid-column: 1 / 5; display: grid; gap: 24px; align-content: start; position: sticky; top: calc(var(--header-h) + 32px); align-self: start; }
+  .st-main { grid-column: 6 / 13; display: grid; gap: 24px; }
+  .st-main > p { max-width: 60ch; }
+  .st-media { aspect-ratio: 3 / 2; margin-block: 16px; }
+  .st-block { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--dark); display: grid; gap: 12px; }
+
+  .stats-band { position: relative; overflow: hidden; padding-block: clamp(64px, 8vw, 112px); }
+  .stats-band > .container { position: relative; z-index: 1; }
+  .stats-band :global(.sb-mark) { position: absolute; right: -4%; top: 50%; transform: translateY(-50%); width: min(60vw, 820px); color: var(--pine); pointer-events: none; }
+  .sb-label { color: var(--moss); font-weight: 500; margin-bottom: 40px; }
+  .sb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 0; }
+  .sb-grid > div { border-top: 1px solid var(--line-inv); padding-top: 24px; }
+  .sb-n { font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1; letter-spacing: -0.04em; margin-bottom: 12px; }
+  .sb-grid dd { margin: 0; }
+
+  .erx-head { display: grid; gap: 24px; margin-bottom: clamp(40px, 5vw, 64px); }
+  .erx-word { color: var(--pine); }
+  .erx-media { aspect-ratio: 2.4 / 1; margin-bottom: clamp(40px, 5vw, 64px); }
+  .erx-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 64px; }
+  .erx-cols .lead { max-width: 30ch; }
+  .erx-text { display: grid; gap: 16px; max-width: 56ch; }
+
+  .m-head { display: grid; gap: 24px; max-width: 760px; margin-bottom: clamp(56px, 7vw, 96px); }
+  .m-list { display: grid; gap: clamp(64px, 8vw, 120px); }
+  .m-step { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: center; }
+  .m-media { grid-column: 1 / 7; aspect-ratio: 3 / 2; }
+  .m-body { grid-column: 8 / 13; display: grid; gap: 18px; }
+  .m-step--rev .m-media { grid-column: 7 / 13; grid-row: 1; }
+  .m-step--rev .m-body { grid-column: 1 / 6; grid-row: 1; }
+  .m-top { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+  .m-n { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--dark); border-radius: var(--radius); font-size: 1.0625rem; }
+  .m-t { font-weight: 500; color: var(--pine); }
+  .m-q { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
+
+  .p-head { display: flex; justify-content: space-between; align-items: end; gap: 24px 48px; flex-wrap: wrap; margin-bottom: clamp(40px, 5vw, 64px); }
+  .p-head > div { display: grid; gap: 24px; }
+  .p-head .h2 { max-width: 20ch; }
+  .p-note { max-width: 32ch; }
+  .p-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .person { display: grid; gap: 4px; align-content: start; }
+  .p-media { aspect-ratio: 4 / 5; margin-bottom: 14px; }
+
+  .o-head { display: grid; gap: 24px; margin-bottom: clamp(40px, 5vw, 64px); }
+  .o-head .h2 { max-width: 18ch; }
+  .o-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line-inv); }
+  .o-item { padding: 24px 24px 8px 0; display: grid; gap: 6px; align-content: start; border-right: 1px solid var(--line-inv); margin-right: 24px; transition: color .3s var(--ease); }
+  .o-item:last-child { border-right: 0; margin-right: 0; }
+  .o-idx { color: var(--moss); margin-bottom: 20px; }
+  .o-country { color: var(--moss); }
+  .o-item address { font-style: normal; display: grid; margin-top: 12px; }
+
+  .section-tight { padding-block: clamp(64px, 8vw, 112px); }
+
+  @media (max-width: 960px) {
+    .ah-grid, .st-grid, .m-step { grid-template-columns: 1fr; }
+    .ah-copy, .ah-media, .st-side, .st-main, .m-media, .m-body, .m-step--rev .m-media, .m-step--rev .m-body { grid-column: 1 / -1; grid-row: auto; }
+    .ah-media { margin-top: 40px; aspect-ratio: 4 / 3; }
+    .st-side { position: static; margin-bottom: 32px; }
+    .m-media { margin-bottom: 28px; }
+    .sb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+    .erx-cols { grid-template-columns: 1fr; }
+    .p-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .o-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .o-item { border-right: 0; margin-right: 0; border-bottom: 1px solid var(--line-inv); padding-bottom: 24px; }
+  }
+  @media (max-width: 520px) {
+    .o-grid { grid-template-columns: 1fr; }
+    .erx-media { aspect-ratio: 16 / 10; }
+  }
+</style>

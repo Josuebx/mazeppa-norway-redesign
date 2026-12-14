@@ -1,0 +1,34 @@
+---
+import Arrow from './Arrow.astro';
+import { ISO_PATH } from '../data/logo';
+interface Link { label: string; href: string; external?: boolean }
+interface Props { title: string; text: string; primary: Link; secondary?: Link; class?: string }
+const { title, text, primary, secondary, class: cls = '' } = Astro.props;
+// Isotype repeated as a quiet pattern, in a darker moss tone (no gradients)
+const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='112' height='60' viewBox='0 0 112 60'><path transform='translate(35 19)' fill='%23a29d84' d='${ISO_PATH}'/></svg>`;
+const pattern = `url("data:image/svg+xml,${svg.replace(/"/g, "'").replace(/#/g, '%23').replace(/</g, '%3C').replace(/>/g, '%3E')}")`;
+---
+<div class:list={['cta', cls]} data-reveal>
+  <div class="cta-copy">
+    <h3 class="h3 cta-title">{title}</h3>
+    <p class="cta-text">{text}</p>
+    <div class="cta-actions">
+      <a class="btn btn--dark" href={primary.href} target={primary.external ? '_blank' : undefined} rel={primary.external ? 'noopener' : undefined}>{primary.label} <Arrow /></a>
+      {secondary && <a class="tlink" href={secondary.href}>{secondary.label} <Arrow /></a>}
+    </div>
+  </div>
+  <div class="cta-pattern" style={`background-image:${pattern}`} aria-hidden="true"></div>
+</div>
+
+<style>
+  .cta { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; background: var(--moss); border-radius: var(--radius); overflow: hidden; color: var(--dark); }
+  .cta-copy { padding: clamp(32px, 4vw, 56px); display: grid; gap: 16px; align-content: center; }
+  .cta-title { max-width: 22ch; }
+  .cta-text { max-width: 48ch; color: var(--copper-dark); }
+  .cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 12px; }
+  .cta-pattern { background-repeat: repeat; background-size: 112px 60px; background-position: 0 0; border-left: 1px solid rgba(8, 8, 8, 0.12); min-height: 200px; }
+  @media (max-width: 760px) {
+    .cta { grid-template-columns: 1fr; }
+    .cta-pattern { min-height: 88px; border-left: 0; border-top: 1px solid rgba(8, 8, 8, 0.12); order: -1; }
+  }
+</style>

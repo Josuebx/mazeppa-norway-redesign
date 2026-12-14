@@ -1,0 +1,94 @@
+---
+import Logo from './Logo.astro';
+import Isotype from './Isotype.astro';
+import Arrow from './Arrow.astro';
+import { NAV, OFFICES, LINKEDIN_URL } from '../data/nav';
+const year = new Date().getFullYear();
+---
+<footer class="ft bg-dark on-dark">
+  <div class="container">
+    <div class="ft-top">
+      <p class="h2 ft-claim" data-reveal>Manufacturing<br />is our business.</p>
+      <div class="ft-top-cta" data-reveal style="--d:.1s">
+        <p class="muted-inv">Industry specialists implementing Infor and RamBase since 1998.</p>
+        <a class="btn" href="/#contact">Get in touch <Arrow /></a>
+      </div>
+    </div>
+
+    <hr class="rule" />
+
+    <nav class="ft-nav" aria-label="Footer">
+      {NAV.map((item) => (
+        <div class="ft-col">
+          <p class="ft-head">{item.href ? <a href={item.href}>{item.label}</a> : item.label}</p>
+          <ul>
+            {item.children?.map((c) => (
+              <li>{c.href ? <a class="ft-link" href={c.href}>{c.label}</a> : <a class="ft-link is-static" aria-disabled="true">{c.label}</a>}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+
+    <hr class="rule" />
+
+    <div class="ft-offices">
+      {OFFICES.map((o) => (
+        <div class="ft-office">
+          <p class="ft-city">{o.city}{o.hq && <span class="ft-hq">HQ</span>}</p>
+          <p class="small muted-inv">{o.country}</p>
+          <address class="small">{o.lines.map((l) => <span>{l}</span>)}</address>
+        </div>
+      ))}
+    </div>
+
+    <div class="ft-bottom">
+      <a href="/" class="ft-logo" aria-label="Mazeppa — home"><Logo /></a>
+      <div class="ft-partners" aria-label="Implementation partner for">
+        <img src="/logos/rambase.svg" alt="RamBase Cloud ERP" width="120" height="23" loading="lazy" />
+        <img src="/logos/infor.svg" alt="Infor" width="62" height="24" loading="lazy" />
+      </div>
+      <ul class="ft-legal small">
+        <li>© {year} Mazeppa AS</li>
+        <li><a class="ft-link is-static" aria-disabled="true">Privacy Policy</a></li>
+        <li><a class="ft-link is-static" aria-disabled="true">Cookie Policy</a></li>
+        <li><a class="ft-link" href={LINKEDIN_URL} target="_blank" rel="noopener">LinkedIn <Arrow dir="up-right" class="ext" /></a></li>
+      </ul>
+    </div>
+  </div>
+  <Isotype class="ft-mark" stroke />
+</footer>
+
+<style>
+  .ft { position: relative; overflow: hidden; padding-top: clamp(72px, 9vw, 128px); }
+  .ft > .container { position: relative; z-index: 1; }
+  .ft-top { display: flex; justify-content: space-between; align-items: end; gap: 40px; padding-bottom: clamp(48px, 6vw, 80px); flex-wrap: wrap; }
+  .ft-top-cta { display: grid; gap: 20px; justify-items: start; max-width: 340px; }
+  .ft-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; padding-block: 48px; }
+  .ft-head { font-size: .8125rem; font-weight: 500; color: var(--moss); margin-bottom: 18px; letter-spacing: .02em; }
+  .ft-head a:hover { color: var(--light); }
+  .ft-col ul { display: grid; gap: 10px; }
+  .ft-link { font-size: .9375rem; color: rgba(248, 248, 248, 0.82); transition: color .25s var(--ease); display: inline-flex; align-items: center; gap: 6px; }
+  .ft-link:not(.is-static):hover { color: var(--light); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .ft-link.is-static { cursor: default; color: rgba(248, 248, 248, 0.62); }
+  .ft-offices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; padding-block: 48px 72px; }
+  .ft-city { font-size: 1.125rem; display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+  .ft-hq { font-size: .6875rem; font-weight: 500; letter-spacing: .06em; padding: 3px 6px; border: 1px solid var(--line-inv); border-radius: var(--radius); color: var(--moss); }
+  .ft-office address { font-style: normal; display: grid; margin-top: 12px; color: rgba(248, 248, 248, 0.82); }
+  .ft-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; padding-block: 28px 36px; border-top: 1px solid var(--line-inv); }
+  .ft-logo { color: var(--light); }
+  .ft-logo :global(svg) { height: 18px; width: auto; display: block; }
+  .ft-partners { display: flex; align-items: center; gap: 28px; }
+  .ft-partners img { height: 20px; width: auto; filter: brightness(0) invert(1); opacity: .8; }
+  .ft-legal { display: flex; flex-wrap: wrap; gap: 8px 24px; color: rgba(248, 248, 248, 0.62); }
+  .ft-legal .ft-link { font-size: .875rem; }
+  .ft :global(.ft-mark) { position: absolute; right: -6%; top: 40px; width: min(62vw, 880px); color: rgba(248, 248, 248, 0.07); pointer-events: none; z-index: 0; }
+  @media (max-width: 960px) {
+    .ft-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ft-offices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .ft-nav, .ft-offices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ft :global(.ft-mark) { width: 120vw; right: -30%; top: 20px; }
+  }
+</style>

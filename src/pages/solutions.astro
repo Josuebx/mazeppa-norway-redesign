@@ -1,0 +1,309 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Arrow from '../components/Arrow.astro';
+import CtaBand from '../components/CtaBand.astro';
+import LogoMarquee from '../components/LogoMarquee.astro';
+
+const inforFlows = [
+  'Product Lifecycle Management', 'ETO and MTO support', 'Supply chain management', 'Quality and safety',
+  'Advanced financials', 'Data security and governance', 'Built-in analytics and reporting', 'Real-time collaboration',
+];
+const plm = [
+  ['One source of product data', 'BOMs, documents and revisions shared by design, engineering and supply chain.'],
+  ['Controlled engineering changes', 'Standardises change processes with automated approvals and fewer errors.'],
+  ['Multi-CAD integration', 'Connects with your mechanical and electronic CAD tools and flows straight into ERP.'],
+  ['Traceability across the lifecycle', 'Compare as-designed, as-built and as-maintained BOMs for every product.'],
+  ['Built for complex products', 'Supports make-to-order, configure-to-order, assemble-to-order and make-to-stock.'],
+  ['Early insight into impact', 'See how a change affects cost, schedule and quality before it reaches production.'],
+];
+const rambaseFlows = [
+  'From quote to payment', 'Production planning and execution', 'Procurement, inventory and supply chain',
+  'Quality, traceability and MRB', 'Service and aftermarket', 'Rental and recurring revenue',
+  'Financial control and real-time insight', 'Cloud platform and integrations', 'AI and intelligent automation',
+];
+const services = [
+  { t: 'Implementation and project management', img: 'how-1', d: 'From pre-study and process design through configuration, data migration, training, testing and go-live — combining ERP expertise with hands-on manufacturing experience.' },
+  { t: 'Production and process improvement', img: 'how-3', d: 'We map your current workflows, identify bottlenecks and uncover gaps between the system and the way you actually work — resulting in a prioritised list of concrete improvements.' },
+  { t: 'RamBase Health Check', img: 'how-4', d: 'For existing customers: a review of system setup, data quality and workflows, with a prioritised list of actions to get more value from RamBase.' },
+  { t: 'Customer support and continuous improvement', img: 'how-2', d: 'After go-live, contact Mazeppa directly for support, advice and further development, and prioritise your next improvements together.' },
+];
+const compare = [
+  { k: 'Built for', a: 'Industrial manufacturers that design, construct and manufacture to order, with project-based workflows.', b: 'Manufacturing and distribution companies that want full control of the value chain, from sales to production and delivery.' },
+  { k: 'Structure', a: 'A single logistic, multi-finance environment — companies across countries share one unified value chain.', b: 'One connected platform where sales, costing, procurement, production, delivery and finance run in a single workflow.' },
+  { k: 'Engineering & production', a: 'Product Lifecycle Management, multi-CAD integration, ETO and MTO support.', b: 'Production planning and execution, procurement, inventory and supply chain.' },
+  { k: 'Quality', a: 'Quality and safety, with traceability across as-designed, as-built and as-maintained BOMs.', b: 'Quality, traceability and MRB built into the workflow.' },
+  { k: 'Aftermarket', a: 'Comprehensive aftermarket activities, including service and rental management.', b: 'Service and aftermarket, plus rental and recurring revenue.' },
+  { k: 'Platform', a: 'Infor CloudSuite — a purpose-built cloud service for industrial manufacturing.', b: 'Cloud platform with integrations, AI and intelligent automation.' },
+];
+---
+<Base
+  title="Solutions — Infor LN and RamBase Cloud ERP | Mazeppa"
+  description="Compare Infor LN CloudSuite Industrial Enterprise and RamBase Cloud ERP, implemented by Mazeppa’s manufacturing specialists."
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="crumbs small" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Solutions</span></nav>
+      <div class="sh-grid">
+        <div class="sh-copy">
+          <Eyebrow label="Solutions" />
+          <h1 class="display">The right ERP for your business.</h1>
+        </div>
+        <p class="lead muted sh-lead">Mazeppa is an implementation partner for Infor and RamBase. We help you choose, implement and keep improving the platform that fits the way you actually operate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky sub navigation -->
+  <div class="subnav" data-subnav>
+    <div class="container subnav-inner">
+      <ul>
+        <li><a href="#infor-ln" data-spy>Infor LN</a></li>
+        <li><a href="#rambase" data-spy>RamBase</a></li>
+        <li><a href="#compare" data-spy>Compare</a></li>
+        <li><a href="#services" data-spy>Services</a></li>
+      </ul>
+      <a class="btn btn--sm" href="/#contact">Book a meeting <Arrow /></a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="duo">
+      <a class="duo-item" href="#infor-ln">
+        <figure class="frame zoom"><img src="/img/sol-infor.jpg" alt="Geometric steel and glass roof structure" width="1800" height="1200" fetchpriority="high" /></figure>
+        <span class="duo-cap"><img src="/logos/infor.svg" alt="Infor" width="52" height="20" /><span class="small muted">CloudSuite Industrial Enterprise</span><Arrow dir="down" class="duo-arrow" /></span>
+      </a>
+      <a class="duo-item" href="#rambase">
+        <figure class="frame zoom"><img src="/img/rambase-hero.jpg" alt="Worker operating machinery on a factory floor" width="2000" height="1330" fetchpriority="high" /></figure>
+        <span class="duo-cap"><img src="/logos/rambase.svg" alt="RamBase" width="108" height="20" /><span class="small muted">Cloud ERP</span><Arrow dir="down" class="duo-arrow" /></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- INFOR -->
+  <section class="section sol-sec" id="infor-ln">
+    <div class="container sec-grid">
+      <div class="sec-side">
+        <Eyebrow idx="01" label="Infor CloudSuite" />
+        <h2 class="h2" data-reveal>Create structure, control and visibility across your operations.</h2>
+        <img class="sec-logo" src="/logos/infor.svg" alt="Infor" width="62" height="24" />
+      </div>
+      <div class="sec-main">
+        <div class="sec-text" data-reveal>
+          <p class="lead">The system operates in a single logistic, multi-finance environment, allowing companies across different countries to share a unified value chain.</p>
+          <p class="muted">This solution is ideal for businesses that design, construct, manufacture to order, and work on project-based workflows. It also supports comprehensive aftermarket activities, including service and rental management.</p>
+        </div>
+        <h3 class="list-head small">Built for the way complex manufacturing works</h3>
+        <ol class="flow">
+          {inforFlows.map((f, i) => <li data-reveal style={`--d:${(i % 4) * 0.05}s`}><span>{String(i + 1).padStart(2, '0')}</span>{f}</li>)}
+        </ol>
+        <div class="feature" data-reveal>
+          <figure class="frame feature-media"><img src="/img/sol-infor.jpg" alt="" width="1800" height="1200" loading="lazy" /></figure>
+          <div class="feature-body">
+            <p class="small feature-tag">In focus</p>
+            <h3 class="h3">Product Lifecycle Management</h3>
+            <p class="muted">Bring every product decision into one place. Infor PLM connects design, data, and teams across the full product journey — from first concept to shop floor — so nothing gets lost between departments.</p>
+          </div>
+          <dl class="feature-list">
+            {plm.map(([t, d]) => <div><dt class="medium">{t}</dt><dd class="small muted">{d}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RAMBASE -->
+  <section class="section sol-sec bg-mist" id="rambase">
+    <div class="container sec-grid">
+      <div class="sec-side">
+        <Eyebrow idx="02" label="RamBase Cloud ERP" />
+        <h2 class="h2" data-reveal>Built for complex manufacturing. Implemented with industry expertise.</h2>
+        <img class="sec-logo" src="/logos/rambase.svg" alt="RamBase" width="120" height="23" />
+      </div>
+      <div class="sec-main">
+        <div class="sec-text" data-reveal>
+          <p class="lead">RamBase provides the digital foundation. Mazeppa brings the industry expertise needed to make it work in practice.</p>
+          <p class="muted">As a RamBase implementation partner, we understand the realities of complex manufacturing and the connection between people, processes and systems. Our goal is to make sure RamBase supports the way your business actually operates — and to help you get real value from it.</p>
+        </div>
+        <h3 class="list-head small">One connected platform — control across your business</h3>
+        <ol class="flow">
+          {rambaseFlows.map((f, i) => <li data-reveal style={`--d:${(i % 4) * 0.05}s`}><span>{String(i + 1).padStart(2, '0')}</span>{f}</li>)}
+        </ol>
+        <div class="feature feature--alt" data-reveal>
+          <figure class="frame feature-media"><img src="/img/sol-rambase.jpg" alt="" width="1400" height="1750" loading="lazy" /></figure>
+          <div class="feature-body">
+            <p class="small feature-tag">In focus</p>
+            <h3 class="h3">From quote to payment</h3>
+            <p class="muted">RamBase connects sales, costing, procurement, production, delivery and finance in one integrated workflow. This gives your organisation a shared, up-to-date view of orders, costs, progress and delivery commitments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="section" id="compare">
+    <div class="container">
+      <div class="cmp-head">
+        <Eyebrow idx="03" label="Compare" />
+        <h2 class="h2" data-reveal>Infor LN or RamBase? Start with how you work.</h2>
+        <p class="lead muted" data-reveal style="--d:.08s">A first overview. The real answer comes from your processes — which is why we always start by understanding your operations.</p>
+      </div>
+      <div class="cmp" role="table" aria-label="Infor LN compared with RamBase Cloud ERP" data-reveal>
+        <div class="cmp-row cmp-row--head" role="row">
+          <span role="columnheader" class="cmp-k"><span class="sr-only">Topic</span></span>
+          <span role="columnheader" class="cmp-col"><img src="/logos/infor.svg" alt="Infor LN" width="52" height="20" /> <span class="small muted">CloudSuite Industrial Enterprise</span></span>
+          <span role="columnheader" class="cmp-col"><img src="/logos/rambase.svg" alt="RamBase" width="108" height="20" /> <span class="small muted">Cloud ERP</span></span>
+        </div>
+        {compare.map((r) => (
+          <div class="cmp-row" role="row">
+            <span role="rowheader" class="cmp-k medium">{r.k}</span>
+            <span role="cell" class="cmp-cell"><span class="cmp-m small" aria-hidden="true">Infor LN</span>{r.a}</span>
+            <span role="cell" class="cmp-cell"><span class="cmp-m small" aria-hidden="true">RamBase</span>{r.b}</span>
+          </div>
+        ))}
+      </div>
+      <CtaBand
+        class="cmp-cta"
+        title="Not sure what solution fits your business?"
+        text="We’ve spent 25+ years helping manufacturing and distribution companies find the right fit. Start with a conversation, not a commitment."
+        primary={{ label: 'Book a meeting', href: '/#contact' }}
+        secondary={{ label: 'See how we work', href: '/about#method' }}
+      />
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section bg-dark on-dark" id="services">
+    <div class="container">
+      <div class="srv-head">
+        <Eyebrow idx="04" label="Services" />
+        <h2 class="h2" data-reveal>From implementation to continuous improvement.</h2>
+      </div>
+      <ul class="srv-grid">
+        {services.map((s, i) => (
+          <li class="srv" data-reveal style={`--d:${(i % 2) * 0.08}s`}>
+            <figure class="frame srv-media"><img src={`/img/${s.img}.jpg`} alt="" width="1400" height="933" loading="lazy" /></figure>
+            <p class="srv-n small">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="h3">{s.t}</h3>
+            <p class="muted-inv">{s.d}</p>
+          </li>
+        ))}
+      </ul>
+      <figure class="srv-quote" data-reveal>
+        <blockquote><p>“If you’re entering a growth phase, you need systems and processes that support it. The earlier you start putting those foundations in place, the easier it becomes to scale.”</p></blockquote>
+        <figcaption class="small"><span class="medium">André Gjertsen</span> <span class="muted-inv">· Head of IT, Pixii</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <LogoMarquee />
+</Base>
+
+<style>
+  .crumbs { display: flex; gap: 10px; color: var(--dark-800); margin-bottom: clamp(32px, 4vw, 48px); }
+  .crumbs a:hover { color: var(--dark); text-decoration: underline; text-underline-offset: 3px; }
+  .sh-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 24px 64px; align-items: end; padding-bottom: clamp(40px, 5vw, 64px); }
+  .sh-copy { display: grid; gap: 24px; }
+  .sh-copy .display { max-width: 12ch; }
+  .sh-lead { max-width: 42ch; }
+
+  .subnav { position: sticky; top: 0; z-index: 50; background: rgba(248, 248, 248, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-block: 1px solid var(--line); transition: top .45s var(--ease-out); }
+  :global(.site-header:not(.is-hidden) ~ main) .subnav { top: var(--header-h); }
+  :global(.site-header.is-hidden ~ main) .cmp-row--head { top: 60px; }
+  .subnav-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; }
+  .subnav ul { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .subnav ul::-webkit-scrollbar { display: none; }
+  .subnav a[data-spy] { position: relative; display: inline-flex; align-items: center; height: 40px; padding: 0 14px; font-size: .9375rem; color: var(--dark-800); white-space: nowrap; border-radius: var(--radius); transition: color .25s var(--ease), background-color .25s var(--ease); }
+  .subnav a[data-spy]:hover { color: var(--dark); background: var(--light-200); }
+  .subnav a[data-spy].is-active { color: var(--dark); }
+  .subnav a[data-spy].is-active::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: -11px; height: 2px; background: var(--dark); }
+
+  .duo { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(16px, 2vw, 32px); padding-top: clamp(32px, 4vw, 56px); }
+  .duo-item { display: grid; gap: 14px; }
+  .duo-item .frame { aspect-ratio: 16 / 10; }
+  .duo-item:last-child .frame { aspect-ratio: auto; height: 100%; max-height: none; }
+  .duo-item:last-child { grid-template-rows: 1fr auto; }
+  .duo-cap { display: flex; align-items: center; gap: 14px; }
+  .duo-cap img { height: 18px; width: auto; }
+  .duo-cap :global(.duo-arrow) { margin-left: auto; transition: transform .35s var(--ease-out); }
+  .duo-item:hover :global(.duo-arrow) { transform: translateY(3px); }
+
+  .sec-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
+  .sec-side { grid-column: 1 / 6; display: grid; gap: 24px; justify-items: start; position: sticky; top: calc(var(--header-h) + 100px); }
+  .sec-side .h2 { max-width: 16ch; }
+  .sec-logo { height: 22px; width: auto; margin-top: 8px; }
+  .sec-main { grid-column: 7 / 13; display: grid; gap: 40px; }
+  .sec-text { display: grid; gap: 16px; }
+  .list-head { font-weight: 500; color: var(--pine); letter-spacing: .02em; margin-bottom: -20px; }
+  .flow { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; border-top: 1px solid var(--line-strong); }
+  .flow li { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 1.0625rem; }
+  .flow li span { font-size: .8125rem; color: var(--dark-800); font-variant-numeric: tabular-nums; }
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 2.4vw, 32px); }
+  .feature-media { aspect-ratio: 4 / 5; }
+  .feature-body { display: grid; gap: 14px; align-content: end; }
+  .feature-tag { color: var(--pine); font-weight: 500; }
+  .feature-list { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; margin: 8px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+  .feature-list div { display: grid; gap: 4px; }
+  .feature--alt .feature-media { aspect-ratio: 4 / 5; }
+
+  .cmp-head { display: grid; gap: 24px; max-width: 760px; margin-bottom: clamp(40px, 5vw, 64px); }
+  .cmp { border-top: 1px solid var(--dark); margin-bottom: clamp(32px, 4vw, 56px); }
+  .cmp-row { display: grid; grid-template-columns: 3fr 4.5fr 4.5fr; gap: 32px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .cmp-row:not(.cmp-row--head) { transition: background-color .25s var(--ease); }
+  .cmp-row:not(.cmp-row--head):hover { background: var(--white); }
+  .cmp-row--head { position: sticky; top: calc(var(--header-h) + 60px); background: var(--light); z-index: 2; align-items: center; }
+  .cmp-col { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .cmp-col img { height: 18px; width: auto; }
+  .cmp-m { display: none; }
+  .cmp-k { padding-left: 4px; }
+
+  .srv-head { display: grid; gap: 24px; margin-bottom: clamp(40px, 5vw, 64px); }
+  .srv-head .h2 { max-width: 18ch; }
+  .srv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 32px; }
+  .srv { display: grid; gap: 12px; align-content: start; }
+  .srv-media { aspect-ratio: 16 / 9; margin-bottom: 10px; }
+  .srv-n { color: var(--moss); }
+  .srv .muted-inv { max-width: 52ch; }
+  .srv-quote { margin-top: clamp(64px, 8vw, 112px); padding-top: 32px; border-top: 1px solid var(--line-inv); display: grid; gap: 20px; }
+  .srv-quote blockquote { margin: 0; }
+  .srv-quote p { font-size: clamp(1.375rem, 2.4vw, 2.125rem); line-height: 1.22; letter-spacing: -0.02em; max-width: 36ch; }
+
+  @media (max-width: 960px) {
+    .sh-grid { grid-template-columns: 1fr; }
+    .sec-grid { grid-template-columns: 1fr; }
+    .sec-side, .sec-main { grid-column: 1 / -1; }
+    .sec-side { position: static; margin-bottom: 40px; }
+    .cmp-row--head { display: none; }
+    .cmp-row { grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+    .cmp-k { grid-column: 1 / -1; padding-left: 0; }
+    .cmp-m { display: block; color: var(--pine); font-weight: 500; margin-bottom: 4px; }
+    .cmp-cell { display: block; }
+  }
+  @media (max-width: 680px) {
+    .duo { grid-template-columns: 1fr; }
+    .duo-item:last-child .frame { aspect-ratio: 16 / 10; height: auto; }
+    .flow { grid-template-columns: 1fr; }
+    .feature, .feature-list { grid-template-columns: 1fr; }
+    .feature-media, .feature--alt .feature-media { aspect-ratio: 16 / 10; }
+    .cmp-row { grid-template-columns: 1fr; }
+    .srv-grid { grid-template-columns: 1fr; }
+    .subnav .btn { display: none; }
+  }
+</style>
+
+<script>
+  // Scroll-spy for the sub navigation
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-spy]'));
+  const targets = links.map((l) => document.querySelector<HTMLElement>(l.getAttribute('href')!)).filter(Boolean) as HTMLElement[];
+  if ('IntersectionObserver' in window && targets.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === `#${e.target.id}`));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>

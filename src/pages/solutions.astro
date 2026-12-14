@@ -56,7 +56,7 @@ const compare = [
 
   <!-- Sticky sub navigation -->
   <div class="subnav" data-subnav>
-    <div class="container subnav-inner">
+    <div class="container"><div class="subnav-inner glass">
       <ul>
         <li><a href="#infor-ln" data-spy>Infor LN</a></li>
         <li><a href="#rambase" data-spy>RamBase</a></li>
@@ -64,7 +64,7 @@ const compare = [
         <li><a href="#services" data-spy>Services</a></li>
       </ul>
       <a class="btn btn--sm" href="/#contact">Book a meeting <Arrow /></a>
-    </div>
+    </div></div>
   </div>
 
   <div class="container">
@@ -208,18 +208,16 @@ const compare = [
   .sh-copy .display { max-width: 12ch; }
   .sh-lead { max-width: 42ch; }
 
-  .subnav { position: sticky; top: 0; z-index: 50; background: rgba(248, 248, 248, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-block: 1px solid var(--line); transition: top .45s var(--ease-out); }
-  :global(.site-header:not(.is-hidden) ~ main) .subnav { top: var(--header-h); }
-  :global(.site-header.is-hidden ~ main) .cmp-row--head { top: 60px; }
-  .subnav-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 60px; }
+  .subnav { position: sticky; top: calc(var(--hdr-total) + 8px); z-index: 50; pointer-events: none; }
+  .subnav-inner { pointer-events: auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; padding: 0 8px 0 8px; }
   .subnav ul { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
   .subnav ul::-webkit-scrollbar { display: none; }
   .subnav a[data-spy] { position: relative; display: inline-flex; align-items: center; height: 40px; padding: 0 14px; font-size: .9375rem; color: var(--dark-800); white-space: nowrap; border-radius: var(--radius); transition: color .25s var(--ease), background-color .25s var(--ease); }
   .subnav a[data-spy]:hover { color: var(--dark); background: var(--light-200); }
   .subnav a[data-spy].is-active { color: var(--dark); }
-  .subnav a[data-spy].is-active::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: -11px; height: 2px; background: var(--dark); }
+  .subnav a[data-spy].is-active::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 1px; background: var(--dark); }
 
-  .duo { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(16px, 2vw, 32px); padding-top: clamp(32px, 4vw, 56px); }
+  .duo { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(16px, 2vw, 32px); padding-top: clamp(24px, 3vw, 40px); }
   .duo-item { display: grid; gap: 14px; }
   .duo-item .frame { aspect-ratio: 16 / 10; }
   .duo-item:last-child .frame { aspect-ratio: auto; height: 100%; max-height: none; }
@@ -230,7 +228,7 @@ const compare = [
   .duo-item:hover :global(.duo-arrow) { transform: translateY(3px); }
 
   .sec-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
-  .sec-side { grid-column: 1 / 6; display: grid; gap: 24px; justify-items: start; position: sticky; top: calc(var(--header-h) + 100px); }
+  .sec-side { grid-column: 1 / 6; display: grid; gap: 24px; justify-items: start; position: sticky; top: calc(var(--hdr-total) + 104px); }
   .sec-side .h2 { max-width: 16ch; }
   .sec-logo { height: 22px; width: auto; margin-top: 8px; }
   .sec-main { grid-column: 7 / 13; display: grid; gap: 40px; }
@@ -252,7 +250,7 @@ const compare = [
   .cmp-row { display: grid; grid-template-columns: 3fr 4.5fr 4.5fr; gap: 32px; padding: 22px 0; border-bottom: 1px solid var(--line); }
   .cmp-row:not(.cmp-row--head) { transition: background-color .25s var(--ease); }
   .cmp-row:not(.cmp-row--head):hover { background: var(--white); }
-  .cmp-row--head { position: sticky; top: calc(var(--header-h) + 60px); background: var(--light); z-index: 2; align-items: center; }
+  .cmp-row--head { position: sticky; top: calc(var(--hdr-total) + 72px); background: var(--light); z-index: 2; align-items: center; }
   .cmp-col { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .cmp-col img { height: 18px; width: auto; }
   .cmp-m { display: none; }

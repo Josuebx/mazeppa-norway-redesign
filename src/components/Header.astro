@@ -10,7 +10,8 @@ const isActive = (href: string | null) => !!href && href !== '/' && path.startsW
 const hasDropdown = (label: string) => label !== 'Career';
 ---
 <header class="site-header" data-header>
-  <div class="container hdr">
+  <div class="container hdr-wrap">
+  <div class="hdr glass">
     <a href="/" class="hdr-logo" aria-label="Mazeppa — home">
       <Logo />
     </a>
@@ -37,7 +38,7 @@ const hasDropdown = (label: string) => label !== 'Career';
 
             {hasDropdown(item.label) && (
               <div class="dd" id={`dd-${i}`} data-panel hidden>
-                <div class="container dd-inner">
+                <div class="dd-inner">
                   <div class="dd-intro">
                     <p class="dd-label">{item.label}</p>
                     <p class="dd-text">{item.intro}</p>
@@ -82,6 +83,7 @@ const hasDropdown = (label: string) => label !== 'Career';
         <span></span><span></span>
       </button>
     </div>
+  </div>
   </div>
 
   <div class="dd-scrim" data-scrim></div>
@@ -128,14 +130,14 @@ const hasDropdown = (label: string) => label !== 'Career';
 </header>
 
 <style>
-  .site-header {
-    position: fixed; inset: 0 0 auto 0; z-index: 100;
-    background: var(--light);
-    transition: box-shadow .3s var(--ease), transform .45s var(--ease-out);
+  /* Always-visible floating header in liquid glass */
+  .site-header { position: fixed; inset: 0 0 auto 0; z-index: 100; padding-top: var(--hdr-top); pointer-events: none; }
+  .hdr-wrap { position: relative; z-index: 3; }
+  .hdr {
+    pointer-events: auto;
+    height: var(--header-h); display: flex; align-items: center; gap: 24px;
+    padding: 0 12px 0 22px;
   }
-  .site-header.is-scrolled { box-shadow: 0 1px 0 var(--line); }
-  .site-header.is-hidden { transform: translateY(-100%); }
-  .hdr { height: var(--header-h); display: flex; align-items: center; gap: 24px; background: var(--light); }
   .hdr-logo { display: block; color: var(--dark); flex: none; }
   .hdr-logo :global(svg) { height: 20px; width: auto; display: block; }
   .hdr-logo :global(.logo-iso) { transition: transform .5s var(--ease-out); transform-origin: 20px 11px; }
@@ -150,7 +152,7 @@ const hasDropdown = (label: string) => label !== 'Career';
     transition: background-color .25s var(--ease), color .25s var(--ease);
   }
   .hdr-trigger :global(.chev) { transition: transform .3s var(--ease-out); opacity: .7; }
-  .hdr-trigger:hover, .hdr-trigger[aria-expanded="true"] { background: var(--light-200); }
+  .hdr-trigger:hover, .hdr-trigger[aria-expanded="true"] { background: rgba(8, 8, 8, 0.06); }
   .hdr-trigger[aria-expanded="true"] :global(.chev) { transform: rotate(180deg); }
   .hdr-trigger.is-current::after {
     content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 1px; background: var(--dark);
@@ -161,14 +163,20 @@ const hasDropdown = (label: string) => label !== 'Career';
 
   /* Dropdown panel */
   .dd {
-    position: absolute; left: 0; right: 0; top: 100%; z-index: 2;
-    background: var(--light); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    opacity: 0; transform: translateY(-8px);
+    position: absolute; top: calc(100% + 8px); z-index: 2;
+    left: 50%; width: 100%;
+    opacity: 0; transform: translate(-50%, -8px);
     transition: opacity .28s var(--ease), transform .4s var(--ease-out);
     pointer-events: none;
   }
-  .dd.is-open { opacity: 1; transform: none; pointer-events: auto; }
-  .dd-inner { position: relative; display: grid; grid-template-columns: minmax(220px, 4fr) 8fr; gap: 48px; padding-block: 40px 48px; overflow: hidden; }
+  .dd {
+    background: #f6f6f5;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: var(--radius);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 24px 60px -20px rgba(8, 8, 8, 0.35);
+  }
+  .dd.is-open { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .dd-inner { position: relative; display: grid; grid-template-columns: minmax(220px, 4fr) 8fr; gap: 48px; padding: 40px clamp(24px, 3vw, 40px) 48px; overflow: hidden; }
   .dd-label { font-size: .8125rem; font-weight: 500; color: var(--pine); margin-bottom: 14px; letter-spacing: .02em; }
   .dd-text { font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.015em; max-width: 26ch; margin-bottom: 24px; }
   .dd-list { display: grid; gap: 0 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; position: relative; z-index: 1; }
@@ -187,11 +195,11 @@ const hasDropdown = (label: string) => label !== 'Career';
   .dd-link:hover :global(.dd-arrow), .dd-link:focus-visible :global(.dd-arrow) { opacity: 1; transform: none; }
   .dd-link.is-static { cursor: default; }
   .dd-link.is-static .dd-title { font-weight: 400; color: var(--dark-800); }
-  .dd-inner :global(.dd-mark) { position: absolute; right: calc(var(--pad) * -0.2); bottom: -118px; width: 300px; color: var(--light-300); pointer-events: none; z-index: 0; }
+  .dd-inner :global(.dd-mark) { position: absolute; right: -20px; bottom: -118px; width: 300px; color: var(--light-300); pointer-events: none; z-index: 0; }
   .dd-list { padding-right: 0; }
 
-  .dd-scrim { position: fixed; inset: var(--header-h) 0 0 0; background: rgba(8, 8, 8, 0.28); opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); z-index: 1; }
-  .dd-scrim.is-on { opacity: 1; }
+  .dd-scrim { position: fixed; inset: 0; pointer-events: none; background: rgba(8, 8, 8, 0.28); opacity: 0; pointer-events: none; transition: opacity .3s var(--ease); z-index: 1; }
+  .dd-scrim.is-on { opacity: 1; pointer-events: auto; }
 
   /* Burger */
   .burger { display: none; width: 44px; height: 44px; position: relative; border-radius: var(--radius); }
@@ -202,7 +210,7 @@ const hasDropdown = (label: string) => label !== 'Career';
   .burger[aria-expanded="true"] span:last-child { top: 21px; transform: rotate(-45deg); }
 
   /* Mobile menu */
-  .mm { position: fixed; inset: var(--header-h) 0 0 0; background: var(--light); z-index: 2; overflow-y: auto; opacity: 0; transition: opacity .3s var(--ease); }
+  .mm { position: fixed; inset: 0; padding-top: calc(var(--header-h) + var(--hdr-top) + 8px); background: var(--light); z-index: 2; overflow-y: auto; opacity: 0; transition: opacity .3s var(--ease); pointer-events: auto; }
   .mm.is-open { opacity: 1; }
   .mm-inner { min-height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-block: 12px 32px; gap: 40px; }
   .mm-item { border-bottom: 1px solid var(--line); }
@@ -293,16 +301,11 @@ const hasDropdown = (label: string) => label !== 'Career';
   });
   header.querySelectorAll('.dd a[href]').forEach((a) => a.addEventListener('click', () => closeAll()));
 
-  // Scrolled state + hide on scroll down / show on scroll up
-  let lastY = window.scrollY;
+  // Header is always visible; only its glass gets a touch more depth once scrolled
   let ticking = false;
   function onScroll() {
-    const y = window.scrollY;
-    header.classList.toggle('is-scrolled', y > 8);
-    const menuOpen = document.body.classList.contains('menu-open') || !!current;
-    if (!menuOpen && y > 320 && y > lastY + 4) header.classList.add('is-hidden');
-    else if (y < lastY - 4 || y < 320) header.classList.remove('is-hidden');
-    lastY = y; ticking = false;
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
+    ticking = false;
   }
   window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
   onScroll();
@@ -314,7 +317,6 @@ const hasDropdown = (label: string) => label !== 'Career';
     burger.setAttribute('aria-expanded', String(openIt));
     burger.setAttribute('aria-label', openIt ? 'Close menu' : 'Open menu');
     document.body.classList.toggle('menu-open', openIt);
-    header.classList.remove('is-hidden');
     if (openIt) { mm.hidden = false; requestAnimationFrame(() => mm.classList.add('is-open')); }
     else { mm.classList.remove('is-open'); window.setTimeout(() => { if (!mm.classList.contains('is-open')) mm.hidden = true; }, 300); }
   }
